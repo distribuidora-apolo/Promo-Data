@@ -1,5 +1,38 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Black Natalina | Apolo</title><style>
 *{box-sizing:border-box}body{margin:0;background:#100c08;color:white;font-family:Arial,sans-serif;text-align:center}main{max-width:1700px;margin:auto}.banner{position:relative}img{width:100%;display:block}.timer{padding:1.2vw;background:#100c08;color:#ffd36c}.timer label{display:block;font-weight:bold;font-size:clamp(12px,2vw,30px)}#digits{font-size:clamp(25px,6vw,100px);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}.units{font-size:clamp(10px,1.5vw,23px)}.stage2 .timer{position:absolute;left:41%;top:56%;width:54%;height:29%;display:flex;flex-direction:column;justify-content:center;background:transparent}.stage2 #digits{font-size:clamp(16px,4.5vw,80px)}.stage3 .timer{position:absolute;left:9%;top:61%;width:82%;height:31%;display:flex;flex-direction:column;justify-content:center;background:transparent}footer{padding:20px;font-size:clamp(17px,3vw,40px);font-weight:bold}footer p{margin:12px}dialog{background:#211b14;color:white;border:1px solid #cda349;border-radius:12px;max-width:95vw;text-align:left;padding:24px}dialog::backdrop{background:#000b}input,select,button{font:inherit;padding:9px;margin:5px 0;max-width:100%}dialog label{display:block}button{cursor:pointer}small{display:block;max-width:440px;color:#ddd} [hidden]{display:none!important}
+
+/* Layout responsivo: dimensões relativas à arte, não à janela inteira. */
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center}
+main{width:min(100%,1700px);margin:auto;container-type:inline-size}
+main.stage1,main.stage4{width:min(100%,1700px,calc((100dvh - 145px)*1.775))}
+main.stage2,main.stage3{width:min(100%,1700px,calc(100dvh * 1.775))}
+.banner img{width:100%;height:auto;object-fit:contain}
+.timer{padding:8px 4px;line-height:1.12}
+.timer label{font-size:clamp(12px,2.1cqw,25px)}
+#digits{font-size:clamp(22px,6.4cqw,76px);line-height:1.12}
+.units{font-size:clamp(10px,1.5cqw,18px)}
+.stage2 .timer{left:42%;top:56%;width:53%;height:29%;padding:0;gap:1cqw}
+.stage2 #digits{font-size:4.6cqw}
+.stage2 .timer label{font-size:1.65cqw}
+.stage2 .units{font-size:1.25cqw}
+.stage3 .timer{left:9%;top:61%;width:82%;height:31%;padding:0;gap:0.7cqw}
+.stage3 #digits{font-size:6.4cqw}
+.stage3 .timer label{font-size:2cqw}
+.stage3 .units{font-size:1.5cqw}
+footer{padding:8px 6px;font-size:clamp(15px,2.6cqw,30px);line-height:1.15}footer p{margin:6px 0}
+@media (max-width:700px) and (orientation:portrait){
+ main.stage1,main.stage2,main.stage3,main.stage4{width:100%}
+ .timer{padding:16px 5px}.timer label{font-size:clamp(12px,4cqw,22px)}
+ #digits{font-size:8.5cqw}.units{font-size:3cqw}
+ .stage2 .timer,.stage3 .timer{position:absolute;display:flex;gap:0.5cqw}
+ footer{font-size:4.2cqw;padding:14px 6px}
+}
+@media (max-height:480px) and (orientation:landscape){
+ main.stage1,main.stage4{width:min(100%,calc((100dvh - 88px)*1.775))}
+ .stage1 .timer{padding:2px}.stage1 .timer label{font-size:12px}.stage1 #digits{font-size:clamp(20px,5cqw,40px)}.stage1 .units{font-size:10px}
+ footer{padding:2px;font-size:14px}footer p{margin:3px 0}
+}
+dialog{max-height:90dvh;overflow:auto}
 </style></head><body><main id="main"><div class="banner"><img id="art" alt="Black Natalina Apolo"><section class="timer" id="timer"><label id="message"></label><div id="digits"></div><div class="units">DIAS · HORAS · MINUTOS · SEGUNDOS</div><label id="date"></label></section></div><footer id="end" hidden><p>AGUARDE A PRÓXIMA PROMOÇÃO!</p><p>Fique de olho nas ofertas da Apolo.</p></footer></main>
 <dialog id="hours"><form id="settings"><h2>Configurar campanha</h2><label>Início (horário de Brasília)<br><input required type="datetime-local" id="start"></label><label>Encerramento<br><input required type="datetime-local" id="finish"></label><label>Prorrogação (opcional)<br><input type="datetime-local" id="extension"></label><small>Alterações salvas apenas neste navegador. Para publicar para todos, atualize os valores padrão no HTML e envie ao GitHub.</small><button>Salvar</button> <button type="button" onclick="hours.close()">Fechar</button></form></dialog>
 <dialog id="stages"><h2>Controle de etapa</h2><select id="mode"><option value="auto">Automático</option><option value="1">1 — Anúncio</option><option value="2">2 — Iniciada</option><option value="3">3 — Prorrogada</option><option value="4">4 — Encerrada</option></select><br><button id="apply">Aplicar</button> <button onclick="stages.close()">Fechar</button></dialog>
